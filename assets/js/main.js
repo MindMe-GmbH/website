@@ -246,9 +246,11 @@
       var b = cols[(i + 1) % n], u = ease((k - cfg.hold + 1) / (cfg.fade + 1));
       return [0, 1, 2].map(function (c) { return Math.round(a[c] + (b[c] - a[c]) * u); });
     }
-    // Set on the figure (not the span) so it survives the language switch replacing the caption.
+    // Set on the section (not the span) so the headline accent inherits it and it survives the
+    // language switch replacing the headline's markup.
+    var target = fig.closest("section") || fig;
     function paint(seconds) {
-      fig.style.setProperty("--device", "rgb(" + colorAt(seconds).join(",") + ")");
+      target.style.setProperty("--device", "rgb(" + colorAt(seconds).join(",") + ")");
     }
     paint(video.currentTime || 0);
     if ("requestVideoFrameCallback" in video) {

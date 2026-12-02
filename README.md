@@ -3,7 +3,7 @@
 Single static page (HTML/CSS/JS, no build step) for **mindme.me**, hosted free on **GitHub Pages**. Replaces the old six-page Squarespace site.
 
 - Trilingual **EN / DE / IT** toggle (one language at a time). First visit opens in the browser's language if it is DE or IT, otherwise EN; the visitor's choice is remembered.
-- Sections: Hero → About (colour-change loop beside the *capabilities*) → **Beta** → Concept (labelled device render on a dark stage, then 2 videos) → Team → Contact.
+- Sections: Hero → About ("Customisable: make it yours" — colour-change loop beside the *capabilities*, pre-order button) → **Beta** → Concept (labelled device render on a dark stage, then 2 videos) → Team → Contact.
 - Responsive, keyboard-accessible, honours `prefers-reduced-motion` (looping videos stay on their poster).
 - **No third-party requests:** fonts are self-hosted (`assets/fonts`, SIL OFL licences included), so no visitor data goes to Google Fonts (GDPR).
 
@@ -42,6 +42,8 @@ Search the source for these tokens:
 **Beta section: recruiting (Hundestudie Göttingen).** Shows the study flyer and a "Sign up in 2 minutes" button; both link to the Google Form. The flyer is an **HTML rebuild of `Hundestudie.pdf`** (same fonts, positions measured from the PDF, all sizes in poster points via `--u` in the "FLYER" block of `styles.css`), so it switches language with the site: texts are the `flyer.*` keys in `i18n.js` (`<span class="pi">ı</span>` = an i with a paw as its dot). Images: `flyer-lola`, `flyer-device`, and the QR code as `flyer-qr.svg` (rebuilt from the PDF, decodes to the form). If the form changes, update **both** `href`s in `#beta` **and** regenerate `flyer-qr.svg`. The old email waitlist is gone.
 
 **Founder photos:** re-cropped so the face is centred in the circle (eyes ~47–49 % height, full hair/beard and collar inside). The source files were already tight crops, so a little blurred background was added on the left and a thin strip of soft fabric at the bottom; with the uncropped originals this could be redone without any filling.
+
+**Pre-order:** the "Register for pre-order" button under the colour animation opens a separate Google Form (email + consent checkbox; responses in its linked Sheet). Mention it in the privacy policy once that exists.
 
 **Hero:** primary button goes to the beta study (`#beta`), secondary to the concept videos. Share card (`og:*`, canonical) points to `https://mindme.me/`.
 

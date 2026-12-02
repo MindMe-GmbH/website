@@ -30,7 +30,9 @@ const EN = {
 
   "about.tag": "Lola in action",
 
-  "colors.caption": 'Customisable hardware: <span class="accent">make it yours</span>',
+  "colors.caption": 'Customisable: <span class="accent">make it yours</span>',
+  "preorder.cta":   "Register for pre-order",
+  "preorder.note":  "We'll email you as soon as pre-orders open.",
 
   "beta.title": "Become a beta tester",
   "beta.p":     "Free at-home dog study in the Göttingen area. Your dog plays brain games on the touchscreen, and the device, setup and support are free. Devices go out in waves: sign up and we'll be in touch as soon as a spot opens.",
@@ -113,7 +115,9 @@ const DE = Object.assign({}, EN, {
 
   "about.tag": "Lola in Aktion",
 
-  "colors.caption": 'Anpassbare Hardware: <span class="accent">ganz nach deinem Geschmack</span>',
+  "colors.caption": 'Anpassbar: <span class="accent">ganz nach deinem Geschmack</span>',
+  "preorder.cta":   "Für die Vorbestellung registrieren",
+  "preorder.note":  "Wir schreiben dir eine E-Mail, sobald die Vorbestellung startet.",
 
   "beta.title": "Werde Beta Tester",
   "beta.p":     "Kostenlose Hundestudie bei dir zu Hause im Raum Göttingen. Dein Hund spielt Denkspiele am Touchscreen; Gerät, Aufbau und Betreuung sind gratis. Die Geräte werden in Runden vergeben: Trag dich ein und wir melden uns, sobald ein Platz frei ist.",
@@ -193,7 +197,9 @@ const IT = Object.assign({}, EN, {
 
   "about.tag": "Lola in azione",
 
-  "colors.caption": 'Hardware personalizzabile: <span class="accent">rendilo tuo</span>',
+  "colors.caption": 'Personalizzabile: <span class="accent">rendilo tuo</span>',
+  "preorder.cta":   "Registrati per il preordine",
+  "preorder.note":  "Ti scriveremo appena si aprono i preordini.",
 
   "beta.title": "Diventa beta tester",
   "beta.p":     "Studio gratuito a domicilio per cani nella zona di Göttingen. Il tuo cane gioca a giochi cognitivi sul touchscreen; dispositivo, installazione e assistenza sono gratuiti. I dispositivi vengono assegnati a turni: iscriviti e ti contatteremo appena si libera un posto.",

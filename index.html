@@ -27,7 +27,7 @@
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- ?v= busts browser/CDN caches: bump it whenever styles.css, i18n.js or main.js change -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
 </head>
 <body data-lang="en">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -85,18 +85,23 @@
       </div>
     </section>
 
-    <!-- ============================== ABOUT (colour-change loop + capabilities) ============================== -->
-    <section id="about" class="section section--dark">
+    <!-- ============================== ABOUT: "Customisable" (colour-change loop + capabilities) ==============================
+         Desktop: animation (left) and the three capabilities (right) share one row and line up with the
+         animation's top and bottom edge; the pre-order button sits under the animation.
+         Mobile: capabilities, then animation, then the button. The headline's accent follows the casing
+         colour of the animation frame by frame (main.js, COLOR_CYCLE). -->
+    <section id="about" class="section section--dark about">
       <div class="container">
-        <!-- Colour-change loop beside the three capabilities (stacked: animation after the caps on mobile).
-             The loop plays only while on screen (main.js), paused for reduced motion. -->
+        <div class="section-head reveal">
+          <h2 class="about__title" data-i18n="colors.caption">Customisable: <span class="accent">make it yours</span></h2>
+        </div>
         <div class="showcase">
           <figure class="color-cycle reveal">
             <video src="assets/video/color-cycle.mp4" poster="assets/img/color-cycle-poster.webp"
-                   width="720" height="720" muted loop playsinline preload="none" data-inview-autoplay></video>
-            <figcaption data-i18n="colors.caption">Customisable hardware: <span class="accent">make it yours</span></figcaption>
+                   width="720" height="720" muted loop playsinline preload="none" data-inview-autoplay
+                   aria-label="The MindMe! device cycling through casing colours"></video>
           </figure>
-        <div class="caps">
+          <div class="caps">
           <div class="cap reveal">
             <picture><source srcset="assets/img/icon-brain.webp" type="image/webp" /><img class="cap__icon" src="assets/img/icon-brain.png" width="325" height="300" alt="" aria-hidden="true" /></picture>
             <h3 data-i18n="caps.brain.t">Cognitive games</h3>
@@ -113,6 +118,11 @@
             <p data-i18n="caps.self.d">Your dog plays whenever they like, at their own pace, with no training or handler needed.</p>
           </div>
         </div>
+          <!-- Pre-order notification sign-up: Google Form ("MindMe! – Pre-order notification"); responses go to its linked Sheet. -->
+          <div class="preorder reveal">
+            <a class="btn btn--primary preorder__btn" href="https://docs.google.com/forms/d/e/1FAIpQLScOTxWJLc04QbEs9UO9sfk5QKHrDskx0q8JTc80sXmuyRtVhQ/viewform" target="_blank" rel="noopener"><span data-i18n="preorder.cta">Register for pre-order</span> <span class="arrow" aria-hidden="true">→</span></a>
+            <p class="preorder__note" data-i18n="preorder.note">We'll email you as soon as pre-orders open.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -306,7 +316,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js?v=2"></script>
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/i18n.js?v=4"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
