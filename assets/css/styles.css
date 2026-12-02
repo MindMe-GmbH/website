@@ -204,12 +204,13 @@ p { margin: 0; }
   padding: 0; border-radius: 0; text-shadow: 0 1px 6px rgba(0,0,0,.75);
 }
 
-/* device render on its own row */
+/* device render (white feature labels) on a dark stage at the top of the light Concept section */
 .device-figure { text-align: center; }
 .device-figure img { margin-inline: auto; max-width: 900px; width: 100%; }
-
-/* bring the device up closer to the top of the section */
-#about { padding-top: clamp(8px, 2vw, 24px); }
+.device-stage {
+  margin: 0 0 clamp(28px, 4vw, 48px); padding: clamp(20px, 3.5vw, 44px) clamp(12px, 3vw, 40px);
+  background: var(--ink); border-radius: var(--r-card); box-shadow: var(--shadow); overflow: hidden;
+}
 
 /* MindMe logo: under "Get in touch" on desktop, last on mobile */
 .contact__logo { display: inline-block; width: 255px; max-width: 80%; height: auto; }
@@ -217,7 +218,7 @@ p { margin: 0; }
 /* colour-change loop (left) beside the three capabilities (right, stacked) */
 .showcase {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(36px, 6vw, 88px); align-items: center; margin-top: clamp(32px, 5vw, 64px);
+  gap: clamp(36px, 6vw, 88px); align-items: center;
 }
 .caps { display: grid; gap: clamp(28px, 3.5vw, 44px); }
 .cap {
@@ -554,9 +555,9 @@ p { margin: 0; }
   .beta__poster { width: clamp(150px, 34vw, 260px); align-self: start; margin-block: 6px 18px; }
   .beta__signup { margin-top: 30px; }
   .beta__cta { width: 100%; justify-content: center; }
-  /* device render bigger on mobile (~50%); outer edge labels clip a little */
-  .device-figure { overflow: visible; }
-  .device-figure img { width: 150%; max-width: 150%; margin-left: -25%; }
+  /* device render: dark stage runs edge to edge, render slightly enlarged; the outer edge labels clip a little */
+  .device-stage { margin-inline: calc(-1 * clamp(20px, 5vw, 48px)); padding-inline: 0; border-radius: 0; box-shadow: none; }
+  .device-figure img { width: 125%; max-width: 125%; margin-left: -12.5%; }
 }
 
 @media (max-width: 560px) {

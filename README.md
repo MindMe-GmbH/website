@@ -3,7 +3,7 @@
 Single static page (HTML/CSS/JS, no build step) for **mindme.me**, hosted free on **GitHub Pages**. Replaces the old six-page Squarespace site.
 
 - Trilingual **EN / DE / IT** toggle (one language at a time). First visit opens in the browser's language if it is DE or IT, otherwise EN; the visitor's choice is remembered.
-- Sections: Hero → About (device render, then colour-change loop beside the *capabilities*) → **Beta** → Team → Concept (2 videos) → Contact.
+- Sections: Hero → About (colour-change loop beside the *capabilities*) → **Beta** → Concept (labelled device render on a dark stage, then 2 videos) → Team → Contact.
 - Responsive, keyboard-accessible, honours `prefers-reduced-motion` (looping videos stay on their poster).
 - **No third-party requests:** fonts are self-hosted (`assets/fonts`, SIL OFL licences included), so no visitor data goes to Google Fonts (GDPR).
 
