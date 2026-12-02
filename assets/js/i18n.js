@@ -60,8 +60,8 @@ const EN = {
   "concept.title":   "Felix explains the idea",
   "concept.lead":    "Grab a coffee and let Felix walk you through the thinking behind MindMe!.",
   "concept.note":    "Video narration is in German for now.",
-  "concept.beta.title": "The beta test in action",
-  "concept.beta.lead":  "90 seconds from our 2026 beta test: real dogs, real homes around Göttingen.",
+  "concept.beta.title": "Insights into the beta test",
+  "concept.beta.lead":  "90 seconds from our 2026 study: real dogs, real homes around Göttingen.",
 
   "team.eyebrow": "The team",
   "team.title":   "Built by neuroscience",
@@ -142,8 +142,8 @@ const DE = Object.assign({}, EN, {
   "concept.title":   "Felix erklärt die Idee",
   "concept.lead":    "Hol dir einen Kaffee und lass dir von Felix die Motivation hinter MindMe! erklären.",
   "concept.note":    "Die Videovertonung ist vorerst nur auf Deutsch.",
-  "concept.beta.title": "Der Beta Test in Aktion",
-  "concept.beta.lead":  "90 Sekunden aus unserem Beta Test 2026: echte Hunde, echtes Zuhause im Raum Göttingen.",
+  "concept.beta.title": "Einblicke in den Beta Test",
+  "concept.beta.lead":  "90 Sekunden aus unserer Studie 2026: echte Hunde, echtes Zuhause im Raum Göttingen.",
 
   "team.eyebrow": "Das Team",
   "team.title":   "Von Neurowissenschaftlern entwickelt",
@@ -222,8 +222,8 @@ const IT = Object.assign({}, EN, {
   "concept.title":   "Felix spiega l'idea",
   "concept.lead":    "Prendi un caffè e lascia che Felix ti illustri l'idea dietro MindMe!.",
   "concept.note":    "La narrazione del video è per ora solo in tedesco.",
-  "concept.beta.title": "Il beta test in azione",
-  "concept.beta.lead":  "90 secondi dal nostro beta test 2026: cani veri, case vere nella zona di Göttingen.",
+  "concept.beta.title": "Uno sguardo al beta test",
+  "concept.beta.lead":  "90 secondi dal nostro studio 2026: cani veri, case vere nella zona di Göttingen.",
 
   "team.eyebrow": "Il team",
   "team.title":   "Costruito dalle neuroscienze",
