@@ -227,7 +227,7 @@ p { margin: 0; }
    pre-order button underneath the animation. */
 .showcase {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "media caps" "cta .";
+  grid-template-areas: "media caps" "cta cta";
   column-gap: clamp(36px, 6vw, 88px); row-gap: clamp(24px, 3vw, 36px); align-items: stretch;
 }
 .showcase .color-cycle { grid-area: media; }
@@ -259,8 +259,16 @@ p { margin: 0; }
   width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--ink);
   border-radius: var(--r-card); box-shadow: 0 28px 64px -28px rgba(0,0,0,.7);
 }
-.preorder { grid-area: cta; text-align: center; }
-.preorder__note { margin-top: 12px; color: var(--muted-on-dark); font-size: var(--t-small); }
+/* pre-order call to action: centred across the whole section, larger than a regular button */
+.preorder { grid-area: cta; text-align: center; margin-top: clamp(8px, 2vw, 24px); }
+.preorder__btn { font-size: clamp(1.05rem, .85rem + .6vw, 1.3rem); padding: 19px 40px; min-width: min(100%, 300px); justify-content: center; }
+/* background follows the casing colour like the headline; text flips dark/white for contrast (main.js) */
+.about .preorder__btn, .about .preorder__btn:hover {
+  background: var(--device, #0EC6B5); color: var(--device-ink, var(--ink)); transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.about .preorder__btn:hover { filter: brightness(1.07); }
+.preorder__note { margin-top: 14px; color: var(--muted-on-dark); font-size: var(--t-small); }
+@media (max-width: 560px) { .preorder__btn { width: 100%; justify-content: center; padding-inline: 20px; } }
 
 /* =========================================================================
    BETA — unmissable yellow CTA band

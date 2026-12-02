@@ -249,8 +249,18 @@
     // Set on the section (not the span) so the headline accent inherits it and it survives the
     // language switch replacing the headline's markup.
     var target = fig.closest("section") || fig;
+    // --device-ink: dark or white text, whichever contrasts better with the current casing colour
+    // (used by the pre-order button, whose background follows the casing colour too)
+    function luminance(c) {
+      var l = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+    }
+    var INK_L = luminance([26, 23, 20]);
     function paint(seconds) {
-      target.style.setProperty("--device", "rgb(" + colorAt(seconds).join(",") + ")");
+      var c = colorAt(seconds), L = luminance(c);
+      var useInk = (L + 0.05) / (INK_L + 0.05) >= 1.05 / (L + 0.05);
+      target.style.setProperty("--device", "rgb(" + c.join(",") + ")");
+      target.style.setProperty("--device-ink", useInk ? "#1A1714" : "#FFFFFF");
     }
     paint(video.currentTime || 0);
     if ("requestVideoFrameCallback" in video) {

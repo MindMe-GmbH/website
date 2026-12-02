@@ -31,8 +31,8 @@ const EN = {
   "about.tag": "Lola in action",
 
   "colors.caption": 'Customisable: <span class="accent">make it yours</span>',
-  "preorder.cta":   "Register for pre-order",
-  "preorder.note":  "We'll email you as soon as pre-orders open.",
+  "preorder.cta":   "Pre-order",
+  "preorder.note":  "Sign up and we'll send you one email as soon as pre-orders start – no newsletter, no spam.",
 
   "beta.title": "Become a beta tester",
   "beta.p":     "Free at-home dog study in the Göttingen area. Your dog plays brain games on the touchscreen, and the device, setup and support are free. Devices go out in waves: sign up and we'll be in touch as soon as a spot opens.",
@@ -116,8 +116,8 @@ const DE = Object.assign({}, EN, {
   "about.tag": "Lola in Aktion",
 
   "colors.caption": 'Anpassbar: <span class="accent">ganz nach deinem Geschmack</span>',
-  "preorder.cta":   "Für die Vorbestellung registrieren",
-  "preorder.note":  "Wir schreiben dir eine E-Mail, sobald die Vorbestellung startet.",
+  "preorder.cta":   "Vorbestellen",
+  "preorder.note":  "Trag dich ein und wir schicken dir eine E-Mail, sobald die Vorbestellung startet – kein Newsletter, kein Spam.",
 
   "beta.title": "Werde Beta Tester",
   "beta.p":     "Kostenlose Hundestudie bei dir zu Hause im Raum Göttingen. Dein Hund spielt Denkspiele am Touchscreen; Gerät, Aufbau und Betreuung sind gratis. Die Geräte werden in Runden vergeben: Trag dich ein und wir melden uns, sobald ein Platz frei ist.",
@@ -198,8 +198,8 @@ const IT = Object.assign({}, EN, {
   "about.tag": "Lola in azione",
 
   "colors.caption": 'Personalizzabile: <span class="accent">rendilo tuo</span>',
-  "preorder.cta":   "Registrati per il preordine",
-  "preorder.note":  "Ti scriveremo appena si aprono i preordini.",
+  "preorder.cta":   "Preordina",
+  "preorder.note":  "Iscriviti e ti manderemo una sola email appena si aprono i preordini – niente newsletter, niente spam.",
 
   "beta.title": "Diventa beta tester",
   "beta.p":     "Studio gratuito a domicilio per cani nella zona di Göttingen. Il tuo cane gioca a giochi cognitivi sul touchscreen; dispositivo, installazione e assistenza sono gratuiti. I dispositivi vengono assegnati a turni: iscriviti e ti contatteremo appena si libera un posto.",

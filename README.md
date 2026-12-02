@@ -43,7 +43,7 @@ Search the source for these tokens:
 
 **Founder photos:** re-cropped so the face is centred in the circle (eyes ~47–49 % height, full hair/beard and collar inside). The source files were already tight crops, so a little blurred background was added on the left and a thin strip of soft fabric at the bottom; with the uncropped originals this could be redone without any filling.
 
-**Pre-order:** the "Register for pre-order" button under the colour animation opens a separate Google Form (email + consent checkbox; responses in its linked Sheet). Mention it in the privacy policy once that exists.
+**Pre-order:** the "Pre-order" button (centred below the animation and capabilities; colour follows the casing; the line underneath says it is a sign-up for one email when pre-orders start) under the colour animation opens a separate Google Form (email + consent checkbox; responses in its linked Sheet). Mention it in the privacy policy once that exists.
 
 **Hero:** primary button goes to the beta study (`#beta`), secondary to the concept videos. Share card (`og:*`, canonical) points to `https://mindme.me/`.
 
