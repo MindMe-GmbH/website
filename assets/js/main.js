@@ -23,6 +23,16 @@
   function writeLang(v) {
     try { window.localStorage.setItem(STORE_KEY, v); } catch (e) { /* private mode — ignore */ }
   }
+  /* First visit: use the browser's preferred language if we have it (e.g. de-DE -> de),
+     otherwise English. After that the visitor's own choice (stored above) wins. */
+  function browserLang() {
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i]).slice(0, 2).toLowerCase();
+      if (I18N_LANGS.indexOf(code) !== -1) return code;
+    }
+    return null;
+  }
 
   /* ---------- i18n ---------- */
   function applyLang(lang) {
@@ -35,6 +45,10 @@
       if (val == null) return;
       if (I18N_HTML.has(key)) el.innerHTML = val;
       else el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
+      var val = dict[el.getAttribute("data-i18n-aria-label")];
+      if (val != null) el.setAttribute("aria-label", val);
     });
 
     document.documentElement.setAttribute("lang", lang);
@@ -172,23 +186,90 @@
     }
   }
 
-  /* ---------- beta waitlist (email → mail app, no backend) ---------- */
-  function initBetaWaitlist() {
-    var form = document.getElementById("beta-waitlist");
-    if (!form) return;
-    var status = form.querySelector(".form-status");
-    var mailto = form.getAttribute("data-mailto") || "";
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var hp = form.querySelector('input[name="_gotcha"]');
-      if (hp && hp.value) return; // bot
-      if (form.reportValidity && !form.reportValidity()) return;
-      var email = (form.querySelector('[name="email"]') || {}).value || "";
-      var subject = "MindMe! beta waitlist — next wave";
-      var body = "Please reserve a spot for the next beta wave.\n\nEmail: " + email;
-      window.location.href = "mailto:" + mailto +
-        "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      if (status) { status.textContent = I18N[curLang()]["beta.wl_ok"]; status.className = "form-status is-ok"; }
+  /* ---------- in-view autoplay (colour-change loop) ----------
+     Videos marked data-inview-autoplay load nothing until scrolled to, play while
+     visible and pause when off screen. With reduced motion they stay on the poster
+     frame and get controls, so visitors can still start them by hand. */
+  function initInViewVideos() {
+    var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-inview-autoplay]"));
+    if (!vids.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (reduce) { vids.forEach(function (v) { v.controls = true; }); return; }
+    if (!("IntersectionObserver" in window)) { vids.forEach(play); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) play(en.target); else en.target.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+
+  /* ---------- colour-change caption: accent follows the device colour ----------
+     Replays the timeline of make_color_cycle_bg.py (--mp4) against the video clock:
+     each colour is held for `hold` frames, then cross-fades over `fade` frames with
+     the same smootherstep ease, at 30 fps. Colours are the lit casing tone measured
+     from each hold frame of the video. If the animation is re-rendered with other
+     colours, order or timing, update this table to match. */
+  var COLOR_CYCLE = {
+    fps: 30, hold: 21, fade: 54,
+    colors: [
+      "#0EC6B5", // Teal
+      "#80ABC4", // Steel Blue
+      "#0A29E7", // Reflex Blue
+      "#7D4289", // Violet
+      "#B491C5", // Lavender
+      "#E5C0C8", // Dusty Rose
+      "#B6C5A6", // Sage Green
+      "#E6CC1F", // Yellow
+      "#FE8449", // Orange
+      "#FD1632", // Red
+      "#B6907F", // Mocha Mousse
+      "#959599", // Gray
+      "#069C7E"  // Green
+    ]
+  };
+
+  function initColorCycleCaption() {
+    var fig = document.querySelector(".color-cycle");
+    var video = fig && fig.querySelector("video");
+    if (!video) return;
+    var cfg = COLOR_CYCLE, n = cfg.colors.length, per = cfg.hold + cfg.fade;
+    var cols = cfg.colors.map(function (h) {
+      return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)];
+    });
+    function ease(t) { return t * t * t * (t * (6 * t - 15) + 10); }
+    function colorAt(seconds) {
+      var f = Math.floor(seconds * cfg.fps + 0.01) % (per * n);
+      var i = Math.floor(f / per), k = f % per, a = cols[i];
+      if (k < cfg.hold) return a;
+      var b = cols[(i + 1) % n], u = ease((k - cfg.hold + 1) / (cfg.fade + 1));
+      return [0, 1, 2].map(function (c) { return Math.round(a[c] + (b[c] - a[c]) * u); });
+    }
+    // Set on the figure (not the span) so it survives the language switch replacing the caption.
+    function paint(seconds) {
+      fig.style.setProperty("--device", "rgb(" + colorAt(seconds).join(",") + ")");
+    }
+    paint(video.currentTime || 0);
+    if ("requestVideoFrameCallback" in video) {
+      // fires once per presented frame, with that frame's exact timestamp
+      var onFrame = function (now, meta) { paint(meta.mediaTime); video.requestVideoFrameCallback(onFrame); };
+      video.requestVideoFrameCallback(onFrame);
+    } else {
+      var raf = 0;
+      var loop = function () { paint(video.currentTime); raf = video.paused ? 0 : requestAnimationFrame(loop); };
+      video.addEventListener("play", function () { if (!raf) raf = requestAnimationFrame(loop); });
+      video.addEventListener("seeked", function () { paint(video.currentTime); });
+    }
+  }
+
+  /* ---------- concept videos: only one plays at a time ---------- */
+  function initExclusiveVideos() {
+    var vids = Array.prototype.slice.call(document.querySelectorAll(".concept__video video"));
+    vids.forEach(function (v) {
+      v.addEventListener("play", function () {
+        vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+      });
     });
   }
 
@@ -196,7 +277,7 @@
 
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
-    applyLang(readLang() || I18N_DEFAULT);
+    applyLang(readLang() || browserLang() || I18N_DEFAULT);
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.addEventListener("click", function () { applyLang(b.dataset.lang); });
     });
@@ -205,6 +286,8 @@
     initReveal();
     initConceptVideo();
     initContactForm();
-    initBetaWaitlist();
+    initInViewVideos();
+    initColorCycleCaption();
+    initExclusiveVideos();
   });
 })();

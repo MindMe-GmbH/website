@@ -7,6 +7,22 @@
    Type: Space Grotesk (display) + IBM Plex Sans (body) + Press Start 2P (pixel accent, sparingly)
    ========================================================================= */
 
+/* ---------- fonts: self-hosted (assets/fonts, SIL OFL — licences alongside) ----------
+   Latin subset from Google Fonts (covers DE/IT accents and the flyer's dotless ı).
+   Space Grotesk and IBM Plex Sans are variable fonts: one file serves every weight. */
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap;
+  src: url("../fonts/ibm-plex-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/press-start-2p-latin.woff2") format("woff2");
+}
+
 :root {
   /* colour */
   --ink:        #1A1714;
@@ -195,53 +211,222 @@ p { margin: 0; }
 /* MindMe logo: under "Get in touch" on desktop, last on mobile */
 .contact__logo { display: inline-block; width: 255px; max-width: 80%; height: auto; }
 
-/* capabilities strip on dark */
-.caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); margin-top: clamp(28px, 4vw, 52px); }
-.cap { text-align: left; }
-.cap__icon { height: clamp(80px, 8vw, 104px); width: auto; margin-bottom: 20px; }
-.cap h3 { font-size: var(--t-h3); color: var(--paper); margin-bottom: 8px; }
+/* colour-change loop (left) beside the three capabilities (right, stacked) */
+.showcase {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 88px); align-items: center; margin-top: clamp(32px, 5vw, 64px);
+}
+.caps { display: grid; gap: clamp(28px, 3.5vw, 44px); }
+.cap {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
+  column-gap: clamp(18px, 2vw, 26px); text-align: left;
+}
+.cap picture { display: contents; } /* the <img> stays the grid item */
+.cap__icon {
+  grid-row: 1 / span 2; align-self: center;
+  width: clamp(64px, 6vw, 84px); height: clamp(64px, 6vw, 84px); object-fit: contain;
+}
+.cap h3 { font-size: var(--t-h3); color: var(--paper); margin-bottom: 6px; align-self: end; }
 .cap p { color: var(--muted-on-dark); font-size: var(--t-small); }
 .caps-figure { text-align: center; }
 .caps-figure img { margin-inline: auto; max-width: 720px; width: 100%; }
 .caps-figure figcaption { color: var(--muted-on-dark); font-size: var(--t-small); margin-top: 14px; }
 
+.color-cycle { margin: 0; text-align: center; }
+.color-cycle video {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--ink-2);
+  border-radius: var(--r-card); box-shadow: 0 28px 64px -28px rgba(0,0,0,.7);
+}
+.color-cycle figcaption {
+  margin-top: 22px; font-family: var(--font-display); font-weight: 600;
+  font-size: var(--t-h3); line-height: 1.2; letter-spacing: -.01em; color: var(--paper);
+}
+/* --device is set every video frame by main.js to the casing colour on screen
+   (no transition: it must stay frame-locked). Fallback = first colour = poster frame. */
+.color-cycle .accent { color: var(--device, #0EC6B5); white-space: nowrap; }
+
 /* =========================================================================
    BETA — unmissable yellow CTA band
    ========================================================================= */
 .beta { background: var(--yellow); color: var(--ink); position: relative; overflow: hidden; }
-.beta__inner { display: flex; align-items: center; gap: clamp(24px, 4vw, 56px); flex-wrap: wrap; }
-.beta__paw { width: 138px; image-rendering: pixelated; flex: none; }
-.beta__text { flex: 1; min-width: 260px; }
-.beta__text h2 { font-size: var(--t-h2); }
-.beta__text p { margin-top: 10px; max-width: 52ch; }
+/* Desktop: paw | title + text + sign-up | poster. The 1fr rows above and below
+   absorb the poster's extra height so the middle column stays tight and centred. */
+.beta__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas:
+    "paw .      poster"
+    "paw title  poster"
+    "paw text   poster"
+    "paw signup poster"
+    "paw .      poster";
+  column-gap: clamp(24px, 4vw, 56px);
+}
+.beta__paw-wrap { grid-area: paw; align-self: center; }
+.beta__paw { width: 138px; image-rendering: pixelated; }
+.beta__title { grid-area: title; font-size: var(--t-h2); }
+.beta__text { grid-area: text; margin-top: 10px; max-width: 52ch; }
+.beta__signup { grid-area: signup; margin-top: 26px; }
 .beta .btn--primary { background: var(--ink); color: var(--yellow); }
 .beta .btn--primary:hover { background: #000; }
+.beta__cta { font-size: 1.08rem; }
+.beta__needs { margin-top: 16px; font-size: var(--t-small); }
 
-/* capacity badge */
-.beta__badge {
-  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;
-  background: var(--ink); color: var(--yellow); font-family: var(--font-body);
-  font-weight: 600; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
-  padding: 6px 13px; border-radius: var(--r-pill);
+/* Recruiting poster as a printed flyer (links to the sign-up form):
+   slight tilt, layered drop shadow, lifted bottom corners and a paper sheen. */
+.beta__poster {
+  grid-area: poster; align-self: center; position: relative; display: block;
+  width: clamp(240px, 27vw, 340px); margin-block: 12px 20px;
+  border-radius: 2px; transform: rotate(2.5deg);
+  box-shadow:
+    0 1px 1px rgba(26,23,20,.20),
+    0 4px 8px -2px rgba(26,23,20,.22),
+    0 22px 34px -14px rgba(26,23,20,.45);
 }
-.beta__badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
-
-/* disabled "apply" button */
-.btn:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; transform: none; }
-.btn:disabled:hover { transform: none; box-shadow: none; background: var(--ink); }
-
-/* waitlist */
-.beta__action { flex: none; display: flex; flex-direction: column; gap: 18px; min-width: 300px; }
-.beta__waitlist label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 9px; }
-.beta__waitlist-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.beta__waitlist input[type="email"] {
-  flex: 1; min-width: 190px; font: inherit; font-size: 1rem; padding: 13px 16px;
-  border: 2px solid var(--ink); border-radius: var(--r-pill); background: #fff; color: var(--ink);
+.beta__poster { container-type: inline-size; text-decoration: none; color: inherit; }
+/* lifted corners: two skewed shadows peeking out from under the bottom edge */
+.beta__poster::before, .beta__poster::after {
+  content: ""; position: absolute; z-index: -1; bottom: 14px; width: 46%; height: 20%;
+  box-shadow: 0 18px 16px rgba(26,23,20,.45); transition: box-shadow .35s var(--ease);
 }
-.beta__waitlist input[type="email"]::placeholder { color: var(--muted); }
-.beta__waitlist input[type="email"]:focus { outline: none; box-shadow: 0 0 0 3px rgba(26,23,20,.25); }
-.beta__waitlist .btn--primary { white-space: nowrap; }
-.beta__waitlist .form-status.is-ok { color: #14532d; }
+.beta__poster::before { left: 10px; transform: rotate(-4deg) skewX(-8deg); }
+.beta__poster::after  { right: 10px; transform: rotate(4deg) skewX(8deg); }
+/* glossy paper: light catch top-left, slight falloff bottom-right */
+.beta__sheen {
+  position: absolute; inset: 0; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(120deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,0) 30%,
+              rgba(0,0,0,0) 62%, rgba(0,0,0,.12) 100%);
+}
+.beta__poster.reveal { transform: translateY(22px) rotate(2.5deg); }
+.beta__poster.reveal.is-in {
+  transform: rotate(2.5deg);
+  transition: opacity .7s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.beta__poster:hover, .beta__poster.reveal.is-in:hover {
+  transform: rotate(.5deg) translateY(-6px);
+  box-shadow:
+    0 1px 1px rgba(26,23,20,.18),
+    0 8px 14px -4px rgba(26,23,20,.22),
+    0 34px 46px -16px rgba(26,23,20,.48);
+}
+.beta__poster:hover::before, .beta__poster:hover::after { box-shadow: 0 26px 20px rgba(26,23,20,.40); }
+.beta__poster:focus-visible { outline: 3px solid var(--px-cyan); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .beta__poster, .beta__poster.reveal, .beta__poster.reveal.is-in,
+  .beta__poster:hover, .beta__poster.reveal.is-in:hover { transform: rotate(2.5deg); transition: none; }
+}
+
+/* =========================================================================
+   FLYER — HTML rebuild of the A3 "Hundestudie" poster (842 × 1190 pt).
+   --u = one poster point at the current flyer width, so every number below is
+   the measurement from the PDF and the whole flyer scales with .beta__poster.
+   ========================================================================= */
+.flyer {
+  --u: calc(100cqw / 842);
+  --fl-yellow: #DBDA00; --fl-ink: #1A1714; --fl-band: #1A1713;
+  --fl-light: #FBFAF6;  --fl-mute: #DAD4CB; --fl-accent: #DCDB00;
+  position: relative; aspect-ratio: 842 / 1190; overflow: hidden; border-radius: 2px;
+  background: var(--fl-yellow); color: var(--fl-ink); text-align: left;
+  font-family: var(--font-body); line-height: normal; letter-spacing: 0;
+}
+.flyer > * { position: absolute; margin: 0; }
+.flyer p { margin: 0; }
+
+.fl-tag {
+  top: calc(var(--u) * 57); right: calc(var(--u) * 56.8); height: calc(var(--u) * 33.75);
+  display: flex; align-items: center; white-space: nowrap;
+  padding: 0 calc(var(--u) * 16.2); border: calc(var(--u) * 2.25) solid var(--fl-ink); border-radius: 999px;
+  font-family: var(--font-pixel); font-size: calc(var(--u) * 11); letter-spacing: calc(var(--u) * .6);
+}
+.fl-wanted, .fl-big, .fl-tagline, .fl-col-t, .fl-cta, .fl-btn {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em;
+}
+.fl-wanted { top: calc(var(--u) * 116.5); left: calc(var(--u) * 53.8); font-size: calc(var(--u) * 60); letter-spacing: -.031em; }
+.fl-big {
+  top: calc(var(--u) * 190.4); left: calc(var(--u) * 53.8); right: calc(var(--u) * 20);
+  font-size: calc(var(--u) * 126); line-height: calc(var(--u) * 108); letter-spacing: -.035em; white-space: nowrap;
+}
+/* dotless ı with a pixel paw as its dot */
+.fl-big .pi { position: relative; }
+.fl-big .pi::before {
+  /* paw-black.png has transparent margins: box sized so the visible paw is ~21 pt, centred 43 pt below the glyph top */
+  content: ""; position: absolute; left: 50%; top: .252em; width: .234em; height: .179em;
+  margin-left: -.145em; transform: rotate(-18deg);
+  background: url("../img/paw-black.png") center / 100% 100% no-repeat; image-rendering: pixelated;
+}
+.fl-aside {
+  display: inline-block; margin-left: calc(var(--u) * 17.1); vertical-align: calc(var(--u) * 6.8);
+  font-size: calc(var(--u) * 29); line-height: calc(var(--u) * 29.2); font-weight: 600; letter-spacing: -.01em;
+}
+
+.fl-polaroid {
+  top: calc(var(--u) * 465); left: calc(var(--u) * 57.75);
+  width: calc(var(--u) * 232.5); height: calc(var(--u) * 216);
+  display: flex; flex-direction: column; padding: calc(var(--u) * 9) calc(var(--u) * 9) 0;
+  background: #fff; transform: rotate(-4deg);
+  box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 26) calc(var(--u) * -4) rgba(26,23,20,.38);
+}
+.fl-polaroid img { width: 100%; height: calc(var(--u) * 168); object-fit: cover; }
+.fl-polaroid figcaption {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-pixel); font-size: calc(var(--u) * 8); letter-spacing: calc(var(--u) * .4);
+}
+
+.fl-tagline {
+  top: calc(var(--u) * 523.2); left: calc(var(--u) * 338.9); width: calc(var(--u) * 168);
+  font-size: calc(var(--u) * 21); line-height: calc(var(--u) * 25); letter-spacing: -.009em;
+}
+.fl-device { top: calc(var(--u) * 444.5); left: calc(var(--u) * 518.4); width: calc(var(--u) * 279.2); }
+.fl-device img { width: 100%; height: auto; }
+
+.fl-cols {
+  top: calc(var(--u) * 742.5); left: calc(var(--u) * 57); width: calc(var(--u) * 728.2);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--u) * 17.2);
+}
+.fl-cols > div { border-top: calc(var(--u) * 2.3) solid var(--fl-ink); }
+.fl-cols .fl-col-t { margin-top: calc(var(--u) * 7.8); font-size: calc(var(--u) * 24); white-space: nowrap; }
+.fl-cols .fl-col-d { margin-top: calc(var(--u) * 4.5); font-size: calc(var(--u) * 13.5); line-height: calc(var(--u) * 18); }
+
+.fl-band { top: calc(var(--u) * 867.8); left: 0; right: 0; bottom: 0; background: var(--fl-band); }
+.fl-cta {
+  top: calc(var(--u) * 895.6); left: calc(var(--u) * 56.7);
+  font-size: calc(var(--u) * 54); letter-spacing: -.033em; color: var(--fl-accent); white-space: nowrap;
+}
+.fl-cta-d {
+  top: calc(var(--u) * 968.1); left: calc(var(--u) * 56.7); width: calc(var(--u) * 262);
+  font-size: calc(var(--u) * 14.5); line-height: calc(var(--u) * 19.5); color: var(--fl-light);
+}
+.fl-btn {
+  top: calc(var(--u) * 1027.5); left: calc(var(--u) * 57); height: calc(var(--u) * 51);
+  display: flex; align-items: center; padding: 0 calc(var(--u) * 19.5); white-space: nowrap;
+  border-radius: 999px; background: var(--fl-yellow); font-size: calc(var(--u) * 26); letter-spacing: -.01em;
+}
+.fl-line { left: calc(var(--u) * 56.7); font-size: calc(var(--u) * 13); color: var(--fl-mute); white-space: nowrap; }
+.fl-line strong { font-weight: 600; color: var(--fl-light); }
+.fl-needs { top: calc(var(--u) * 1098.2); }
+.fl-other { top: calc(var(--u) * 1121.4); }
+.fl-other strong { color: var(--fl-accent); }
+.fl-contact { top: calc(var(--u) * 1153.7); }
+.fl-contact small { font-size: calc(var(--u) * 11); }
+.fl-rule { top: calc(var(--u) * 1143); left: calc(var(--u) * 57); width: calc(var(--u) * 462); height: calc(var(--u) * .8); background: #4B4845; }
+
+.fl-corner { width: calc(var(--u) * 25.6); height: calc(var(--u) * 25.5); background: var(--fl-yellow); }
+.fl-corner--tl { top: calc(var(--u) * 898.5); left: calc(var(--u) * 548.2); }
+.fl-corner--br { top: calc(var(--u) * 1140.8); left: calc(var(--u) * 772.5); }
+.fl-qr {
+  top: calc(var(--u) * 906.8); left: calc(var(--u) * 557.2);
+  width: calc(var(--u) * 232.6); height: calc(var(--u) * 251.2);
+  background: #fff; border-radius: calc(var(--u) * 12);
+}
+.fl-qr img {
+  position: absolute; top: calc(var(--u) * 20.2); left: calc(var(--u) * 19.55);
+  width: calc(var(--u) * 192.75); height: calc(var(--u) * 192.75);
+}
+.fl-qr span {
+  position: absolute; left: 0; right: 0; top: calc(var(--u) * 226); text-align: center; white-space: nowrap;
+  font-family: var(--font-pixel); font-size: calc(var(--u) * 9.5); line-height: 1; letter-spacing: calc(var(--u) * .35);
+}
 
 /* =========================================================================
    CONCEPT — video embed
@@ -252,6 +437,12 @@ p { margin: 0; }
 }
 .concept__video iframe,
 .concept__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; background: #000; }
+.concept__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); align-items: start; }
+.concept__item { margin: 0; }
+.concept__caption { margin-top: 20px; }
+.concept__caption h3 { font-size: var(--t-h3); }
+.concept__caption p { color: var(--muted); margin-top: 8px; }
+.concept__caption .concept__note { font-size: var(--t-small); margin-top: 6px; }
 .concept__placeholder { text-align: center; color: var(--muted-on-dark); padding: 32px; max-width: 46ch; }
 .concept__placeholder .px { font-family: var(--font-pixel); font-size: .7rem; color: var(--yellow); display: block; margin-bottom: 16px; }
 
@@ -338,17 +529,48 @@ p { margin: 0; }
   .contact__layout .contact__aside,
   .contact__layout #contact-form,
   .contact__layout .contact__logo-wrap { grid-column: 1; grid-row: auto; }
-  .caps { grid-template-columns: 1fr; gap: 32px; }
+  .showcase { grid-template-columns: 1fr; gap: 48px; }
+  .caps { gap: 32px; }
   .team__grid { grid-template-columns: 1fr; }
-  /* beta: stack so nothing is cut off on the right */
-  .beta__inner { flex-direction: column; align-items: stretch; gap: 22px; }
-  .beta__paw { width: 96px; align-self: flex-start; }
-  .beta__text { min-width: 0; }
-  .beta__text p { max-width: none; }
-  .beta__action { min-width: 0; width: 100%; }
-  .beta__waitlist-row { width: 100%; flex-direction: column; align-items: stretch; }
-  .beta__waitlist input[type="email"] { min-width: 0; }
+  .concept__grid { grid-template-columns: 1fr; }
+  .showcase .color-cycle { order: 2; width: 100%; max-width: 440px; margin-inline: auto; } /* after the caps on mobile */
+  /* beta (tablet): paw, title and text on the left, poster beside them, sign-up full width below */
+  .beta__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas:
+      "paw    poster"
+      "title  poster"
+      "text   poster"
+      ".      poster"
+      "signup signup";
+    column-gap: 28px;
+  }
+  .beta__paw-wrap { align-self: start; }
+  .beta__paw { width: 96px; }
+  .beta__title { margin-top: 18px; }
+  .beta__text { max-width: none; }
+  .beta__poster { width: clamp(150px, 34vw, 260px); align-self: start; margin-block: 6px 18px; }
+  .beta__signup { margin-top: 30px; }
+  .beta__cta { width: 100%; justify-content: center; }
   /* device render bigger on mobile (~50%); outer edge labels clip a little */
   .device-figure { overflow: visible; }
   .device-figure img { width: 150%; max-width: 150%; margin-left: -25%; }
+}
+
+@media (max-width: 560px) {
+  /* beta (phone): poster beside paw + title, text full width underneath */
+  .beta__inner {
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas:
+      "paw    poster"
+      "title  poster"
+      ".      poster"
+      "text   text"
+      "signup signup";
+    column-gap: 18px;
+  }
+  .beta__title { font-size: clamp(1.6rem, 1.1rem + 2.4vw, 1.9rem); }
+  .beta__poster { width: 40vw; max-width: 190px; }
+  .beta__text { margin-top: 22px; }
 }

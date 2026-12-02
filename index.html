@@ -11,19 +11,20 @@
   <meta property="og:title" content="MindMe! Cognitive Enrichment for Dogs" />
   <meta property="og:description" content="A touchscreen platform for adaptive cognitive stimulation, built on more than a decade of neuroscience research." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mindme-gmbh.github.io/website/" />
-  <meta property="og:image" content="https://mindme-gmbh.github.io/website/assets/img/og-card.png" />
+  <meta property="og:url" content="https://mindme.me/" />
+  <meta property="og:image" content="https://mindme.me/assets/img/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://mindme-gmbh.github.io/website/assets/img/og-card.png" />
+  <meta name="twitter:image" content="https://mindme.me/assets/img/og-card.png" />
+  <link rel="canonical" href="https://mindme.me/" />
 
   <link rel="icon" href="assets/img/paw-yellow.png" type="image/png" />
 
-  <!-- Fonts: Space Grotesk (display) · IBM Plex Sans (body) · Press Start 2P (pixel accent) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Fonts: self-hosted (no request to Google, GDPR) — @font-face at the top of styles.css.
+       Space Grotesk (display) · IBM Plex Sans (body) · Press Start 2P (pixel accent, flyer only) -->
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
@@ -69,13 +70,14 @@
             <h1 data-i18n="hero.title">Cognitive Enrichment for <span class="accent">Dogs</span></h1>
             <p class="hero__sub" data-i18n="hero.sub">A touchscreen platform for adaptive cognitive stimulation, built on more than a decade of neuroscience research.</p>
             <div class="hero__cta">
-              <a class="btn btn--primary" href="#concept" data-i18n="hero.cta1">Watch the concept</a>
-              <a class="btn btn--ghost" href="#contact" data-i18n="hero.cta2">Contact us</a>
+              <a class="btn btn--primary" href="#beta" data-i18n="hero.cta_beta">Become a beta tester</a>
+              <a class="btn btn--ghost" href="#concept" data-i18n="hero.cta1">Watch the concept</a>
             </div>
           </div>
           <figure class="about__media hero__media reveal">
-            <video src="assets/video/lola.mp4" poster="assets/img/lola-poster.png"
-                   muted loop playsinline autoplay preload="metadata"></video>
+            <!-- plays while on screen, stays on the poster for reduced motion (main.js: data-inview-autoplay) -->
+            <video src="assets/video/lola.mp4" poster="assets/img/lola-poster.webp"
+                   muted loop playsinline preload="metadata" data-inview-autoplay></video>
             <figcaption class="about__tag" data-i18n="about.tag">Lola in action</figcaption>
           </figure>
         </div>
@@ -91,50 +93,95 @@
             <img src="assets/img/device-features.png" alt="The MindMe! device: waterproof touchscreen, integrated feeder, AI monitoring, customisable hardware" width="1600" height="1016" loading="lazy" />
           </picture>
         </figure>
+        <!-- Colour-change loop beside the three capabilities (stacked: animation after the caps on mobile).
+             The loop plays only while on screen (main.js), paused for reduced motion. -->
+        <div class="showcase">
+          <figure class="color-cycle reveal">
+            <video src="assets/video/color-cycle.mp4" poster="assets/img/color-cycle-poster.webp"
+                   width="720" height="720" muted loop playsinline preload="none" data-inview-autoplay></video>
+            <figcaption data-i18n="colors.caption">Customisable hardware: <span class="accent">make it yours</span></figcaption>
+          </figure>
         <div class="caps">
           <div class="cap reveal">
-            <img class="cap__icon" src="assets/img/icon-brain.png" alt="" aria-hidden="true" />
+            <picture><source srcset="assets/img/icon-brain.webp" type="image/webp" /><img class="cap__icon" src="assets/img/icon-brain.png" width="325" height="300" alt="" aria-hidden="true" /></picture>
             <h3 data-i18n="caps.brain.t">Cognitive games</h3>
             <p data-i18n="caps.brain.d">Advanced activities developed to rigorous scientific standards, refined over more than a decade of research.</p>
           </div>
           <div class="cap reveal">
-            <img class="cap__icon" src="assets/img/icon-tracking.png" alt="" aria-hidden="true" />
+            <picture><source srcset="assets/img/icon-tracking.webp" type="image/webp" /><img class="cap__icon" src="assets/img/icon-tracking.png" width="359" height="300" alt="" aria-hidden="true" /></picture>
             <h3 data-i18n="caps.track.t">Performance tracking</h3>
             <p data-i18n="caps.track.d">Every session is recorded, so you can follow your dog's progress and wellbeing over time.</p>
           </div>
           <div class="cap reveal">
-            <img class="cap__icon" src="assets/img/icon-selfpaced.png" alt="" aria-hidden="true" />
+            <picture><source srcset="assets/img/icon-selfpaced.webp" type="image/webp" /><img class="cap__icon" src="assets/img/icon-selfpaced.png" width="263" height="300" alt="" aria-hidden="true" /></picture>
             <h3 data-i18n="caps.self.t">Independent play</h3>
             <p data-i18n="caps.self.d">Your dog plays whenever they like, at their own pace, with no training or handler needed.</p>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============================== BETA (waitlist — current wave full) ============================== -->
+    <!-- ============================== BETA (recruiting: Hundestudie Göttingen) ==============================
+         Sign-up = the Google Form behind the poster's QR code. To change the form, update BOTH hrefs below. -->
     <section id="beta" class="section beta">
+      <!-- Grid: title + text sit beside the poster, the sign-up button comes below them (see .beta__inner) -->
       <div class="container beta__inner">
-        <picture>
+        <picture class="beta__paw-wrap">
           <source srcset="assets/img/paw-black.webp" type="image/webp" />
-          <img class="beta__paw" src="assets/img/paw-black.png" alt="" aria-hidden="true" />
+          <img class="beta__paw" src="assets/img/paw-black.png" width="420" height="321" alt="" aria-hidden="true" />
         </picture>
-        <div class="beta__text reveal">
-          <h2 data-i18n="beta.title">Become a beta tester</h2>
-          <p data-i18n="beta.p">Our current beta wave is full. Leave your email to reserve a place in the next wave and we'll be in touch when spots open.</p>
-        </div>
-        <div class="beta__action reveal">
-          <button class="btn btn--primary" type="button" disabled data-i18n="beta.full">Beta applications closed</button>
-          <!-- Waitlist: composes an email to the founders (no backend needed).
-               To collect via a Google Form / service later, swap this for that link. -->
-          <form id="beta-waitlist" class="beta__waitlist" data-mailto="acalapai@dpz.eu,fschneider@dpz.eu">
-            <label for="wl-email" data-i18n="beta.wl_label">Reserve a spot for the next wave</label>
-            <div class="beta__waitlist-row">
-              <input id="wl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
-              <button class="btn btn--primary" type="submit" data-i18n="beta.wl_btn">Reserve my spot</button>
+        <h2 class="beta__title reveal" data-i18n="beta.title">Become a beta tester</h2>
+        <p class="beta__text reveal" data-i18n="beta.p">Free at-home dog study in the Göttingen area. Your dog plays brain games on the touchscreen, and the device, setup and support are free. Devices go out in waves: sign up and we'll be in touch as soon as a spot opens.</p>
+        <!-- Recruiting flyer: an HTML rebuild of Hundestudie.pdf (A3, 842×1190 pt) so it follows
+             the EN/DE/IT switch. Every size is in poster points via --u (styles.css, "FLYER"). -->
+        <a class="beta__poster reveal"
+           href="https://docs.google.com/forms/d/e/1FAIpQLSdVLiFJIySpjzDlrFBcca-plOG8nz4NxyOu9TqO8yar_58vvg/viewform"
+           target="_blank" rel="noopener" data-i18n-aria-label="beta.poster_alt"
+           aria-label="Study poster: Wanted, curious dogs (and their humans). Free touchscreen brain games at home in the Göttingen area. Opens the sign-up form.">
+          <div class="flyer" aria-hidden="true">
+            <span class="fl-tag" data-i18n="flyer.tag">DOG STUDY · GÖTTINGEN</span>
+            <p class="fl-wanted" data-i18n="flyer.wanted">Wanted:</p>
+            <p class="fl-big" data-i18n="flyer.big">cur<span class="pi">ı</span>ous<br />dogs<span class="fl-aside">(and their<br />humans)</span></p>
+            <figure class="fl-polaroid">
+              <picture>
+                <source srcset="assets/img/flyer-lola.webp" type="image/webp" />
+                <img src="assets/img/flyer-lola.jpg" alt="" width="640" height="494" loading="lazy" />
+              </picture>
+              <figcaption data-i18n="flyer.polaroid">LOLA IN ACTION</figcaption>
+            </figure>
+            <p class="fl-tagline" data-i18n="flyer.tagline">Brain games on a touchscreen – free, at home.</p>
+            <picture class="fl-device">
+              <source srcset="assets/img/flyer-device.webp" type="image/webp" />
+              <img src="assets/img/flyer-device.png" alt="" width="640" height="674" loading="lazy" />
+            </picture>
+            <div class="fl-cols">
+              <div><p class="fl-col-t" data-i18n="flyer.c1.t">Free</p><p class="fl-col-d" data-i18n="flyer.c1.d">Device, setup and support cost you nothing.</p></div>
+              <div><p class="fl-col-t" data-i18n="flyer.c2.t">Adapts</p><p class="fl-col-d" data-i18n="flyer.c2.d">Games automatically get easier or trickier, depending on how your dog plays.</p></div>
+              <div><p class="fl-col-t" data-i18n="flyer.c3.t">Personal report</p><p class="fl-col-d" data-i18n="flyer.c3.d">At the end you'll see how your dog played and learned.</p></div>
             </div>
-            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
+            <div class="fl-band"></div>
+            <p class="fl-cta" data-i18n="flyer.cta.t">Save your spot.</p>
+            <p class="fl-cta-d" data-i18n="flyer.cta.d">Devices go out in rounds – we'll be in touch as soon as a spot opens.</p>
+            <span class="fl-btn"><span data-i18n="beta.cta">Sign up in 2 minutes</span>&nbsp;→</span>
+            <p class="fl-line fl-needs" data-i18n="beta.needs"><strong>You'll need:</strong> to live in or around Göttingen · Wi-Fi · a smartphone</p>
+            <p class="fl-line fl-other" data-i18n="flyer.other"><strong>Deutsch?</strong> Kostenlose Hundestudie bei dir zu Hause – scannen &amp; anmelden.</p>
+            <span class="fl-rule"></span>
+            <p class="fl-line fl-contact" data-i18n="flyer.contact"><strong>Questions? fschneider@dpz.eu</strong> <small>· dpz.eu</small></p>
+            <span class="fl-corner fl-corner--tl"></span>
+            <span class="fl-corner fl-corner--br"></span>
+            <div class="fl-qr">
+              <img src="assets/img/flyer-qr.svg" alt="" width="41" height="41" />
+              <span data-i18n="flyer.scan">SCAN &amp; SIGN UP</span>
+            </div>
+          </div>
+          <span class="beta__sheen" aria-hidden="true"></span>
+        </a>
+        <div class="beta__signup reveal">
+          <a class="btn btn--primary beta__cta"
+             href="https://docs.google.com/forms/d/e/1FAIpQLSdVLiFJIySpjzDlrFBcca-plOG8nz4NxyOu9TqO8yar_58vvg/viewform"
+             target="_blank" rel="noopener"><span data-i18n="beta.cta">Sign up in 2 minutes</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="beta__needs" data-i18n="beta.needs"><strong>You'll need:</strong> to live in or around Göttingen · Wi-Fi · a smartphone</p>
         </div>
       </div>
     </section>
@@ -170,15 +217,35 @@
     <section id="concept" class="section section--paper-2">
       <div class="container">
         <div class="section-head reveal">
-          <h2 data-i18n="concept.title">Felix explains the idea</h2>
-          <p class="lead" data-i18n="concept.lead">Grab a coffee and let Felix walk you through the thinking behind MindMe! in a few minutes.</p>
-          <p class="lead" style="font-size:var(--t-small);margin-top:8px" data-i18n="concept.note">Video narration is in German for now.</p>
+          <h2 data-i18n="concept.eyebrow">The concept</h2>
         </div>
-        <div class="concept__video reveal">
-          <video controls preload="none" playsinline
-                 poster="assets/img/concept-poster.webp" width="1280" height="720">
-            <source src="assets/video/concept.mp4" type="video/mp4" />
-          </video>
+        <!-- Two videos side by side (stacked on mobile); starting one pauses the other (main.js) -->
+        <div class="concept__grid">
+          <figure class="concept__item reveal">
+            <div class="concept__video">
+              <video controls preload="none" playsinline
+                     poster="assets/img/concept-poster.webp" width="1280" height="720">
+                <source src="assets/video/concept.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption class="concept__caption">
+              <h3 data-i18n="concept.title">Felix explains the idea</h3>
+              <p data-i18n="concept.lead">Grab a coffee and let Felix walk you through the thinking behind MindMe!.</p>
+              <p class="concept__note" data-i18n="concept.note">Video narration is in German for now.</p>
+            </figcaption>
+          </figure>
+          <figure class="concept__item reveal">
+            <div class="concept__video">
+              <video controls preload="none" playsinline
+                     poster="assets/img/beta-test-poster.webp" width="1280" height="720">
+                <source src="assets/video/beta-test.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption class="concept__caption">
+              <h3 data-i18n="concept.beta.title">The beta test in action</h3>
+              <p data-i18n="concept.beta.lead">90 seconds from our 2026 beta test: real dogs, real homes around Göttingen.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@
    Keys in I18N_HTML may contain inline markup and are set via innerHTML.
    ========================================================================= */
 
-const I18N_HTML = new Set(["hero.title"]);
+const I18N_HTML = new Set(["hero.title", "colors.caption", "beta.needs", "flyer.big", "flyer.other", "flyer.contact"]);
 
 const EN = {
   "nav.about":   "About",
@@ -16,6 +16,7 @@ const EN = {
 
   "hero.title":  'Cognitive Enrichment for <span class="accent">Dogs</span>',
   "hero.sub":    "A touchscreen platform for adaptive cognitive stimulation, built on more than a decade of neuroscience research.",
+  "hero.cta_beta": "Become a beta tester",
   "hero.cta1":   "Watch the concept",
   "hero.cta2":   "Contact us",
 
@@ -29,17 +30,38 @@ const EN = {
 
   "about.tag": "Lola in action",
 
+  "colors.caption": 'Customisable hardware: <span class="accent">make it yours</span>',
+
   "beta.title": "Become a beta tester",
-  "beta.p":     "Our current beta wave is full. Leave your email to reserve a place in the next wave and we'll be in touch when spots open.",
-  "beta.full":  "Beta applications closed",
-  "beta.wl_label": "Reserve a spot for the next wave",
-  "beta.wl_btn":   "Reserve my spot",
-  "beta.wl_ok":    "Thanks, opening your email app to reserve your spot.",
+  "beta.p":     "Free at-home dog study in the Göttingen area. Your dog plays brain games on the touchscreen, and the device, setup and support are free. Devices go out in waves: sign up and we'll be in touch as soon as a spot opens.",
+  "beta.cta":   "Sign up in 2 minutes",
+  "beta.needs": "<strong>You'll need:</strong> to live in or around Göttingen · Wi-Fi · a smartphone",
+  "beta.poster_alt": "Study poster: Wanted, curious dogs (and their humans). Free touchscreen brain games at home in the Göttingen area. Opens the sign-up form.",
+
+  /* recruiting flyer (HTML rebuild of the Hundestudie poster) — .pi = dotless ı that gets a paw as its dot */
+  "flyer.tag":      "DOG STUDY · GÖTTINGEN",
+  "flyer.wanted":   "Wanted:",
+  "flyer.big":      'cur<span class="pi">ı</span>ous<br />dogs<span class="fl-aside">(and their<br />humans)</span>',
+  "flyer.polaroid": "LOLA IN ACTION",
+  "flyer.tagline":  "Brain games on a touchscreen – free, at home.",
+  "flyer.c1.t":     "Free",
+  "flyer.c1.d":     "Device, setup and support cost you nothing.",
+  "flyer.c2.t":     "Adapts",
+  "flyer.c2.d":     "Games automatically get easier or trickier, depending on how your dog plays.",
+  "flyer.c3.t":     "Personal report",
+  "flyer.c3.d":     "At the end you'll see how your dog played and learned.",
+  "flyer.cta.t":    "Save your spot.",
+  "flyer.cta.d":    "Devices go out in rounds – we'll be in touch as soon as a spot opens.",
+  "flyer.other":    "<strong>Deutsch?</strong> Kostenlose Hundestudie bei dir zu Hause – scannen &amp; anmelden.",
+  "flyer.contact":  "<strong>Questions? fschneider@dpz.eu</strong> <small>· dpz.eu</small>",
+  "flyer.scan":     "SCAN & SIGN UP",
 
   "concept.eyebrow": "The concept",
   "concept.title":   "Felix explains the idea",
   "concept.lead":    "Grab a coffee and let Felix walk you through the thinking behind MindMe!.",
   "concept.note":    "Video narration is in German for now.",
+  "concept.beta.title": "The beta test in action",
+  "concept.beta.lead":  "90 seconds from our 2026 beta test: real dogs, real homes around Göttingen.",
 
   "team.eyebrow": "The team",
   "team.title":   "Built by neuroscience",
@@ -77,6 +99,7 @@ const DE = Object.assign({}, EN, {
 
   "hero.title":  'Kognitive Bereicherung für <span class="accent">Hunde</span>',
   "hero.sub":    "Eine Touchscreen Plattform für adaptive kognitive Stimulation, basierend auf über einem Jahrzehnt neurowissenschaftlicher Forschung.",
+  "hero.cta_beta": "Werde Beta Tester",
   "hero.cta1":   "Konzept ansehen",
   "hero.cta2":   "Kontakt",
 
@@ -90,17 +113,37 @@ const DE = Object.assign({}, EN, {
 
   "about.tag": "Lola in Aktion",
 
+  "colors.caption": 'Anpassbare Hardware: <span class="accent">ganz nach deinem Geschmack</span>',
+
   "beta.title": "Werde Beta Tester",
-  "beta.p":     "Unsere aktuelle Beta Runde ist voll. Hinterlasse deine E-Mail, um einen Platz in der nächsten Runde zu reservieren, und wir melden uns, sobald Plätze frei werden.",
-  "beta.full":  "Beta Anmeldung geschlossen",
-  "beta.wl_label": "Platz für die nächste Runde reservieren",
-  "beta.wl_btn":   "Platz reservieren",
-  "beta.wl_ok":    "Danke, dein Mailprogramm wird geöffnet, um deinen Platz zu reservieren.",
+  "beta.p":     "Kostenlose Hundestudie bei dir zu Hause im Raum Göttingen. Dein Hund spielt Denkspiele am Touchscreen; Gerät, Aufbau und Betreuung sind gratis. Die Geräte werden in Runden vergeben: Trag dich ein und wir melden uns, sobald ein Platz frei ist.",
+  "beta.cta":   "Anmeldung in 2 Minuten",
+  "beta.needs": "<strong>Du brauchst:</strong> Wohnort im Raum Göttingen · WLAN · Smartphone",
+  "beta.poster_alt": "Studienplakat: Gesucht, neugierige Hunde (und ihre Menschen). Kostenlose Denkspiele am Touchscreen bei dir zu Hause im Raum Göttingen. Öffnet das Anmeldeformular.",
+
+  "flyer.tag":      "HUNDESTUDIE · GÖTTINGEN",
+  "flyer.wanted":   "Gesucht:",
+  "flyer.big":      'neug<span class="pi">ı</span>er<span class="pi">ı</span>ge<br />Hunde<span class="fl-aside">(Und ihre<br />Menschen)</span>',
+  "flyer.polaroid": "LOLA IN ACTION",
+  "flyer.tagline":  "Denkspiele am Touchscreen – kostenlos bei euch zu Hause.",
+  "flyer.c1.t":     "Kostenlos",
+  "flyer.c1.d":     "Gerät, Aufbau und Betreuung sind für euch gratis.",
+  "flyer.c2.t":     "Passt sich an",
+  "flyer.c2.d":     "Die Spiele werden automatisch leichter oder kniffliger – je nachdem, wie dein Hund spielt.",
+  "flyer.c3.t":     "Persönlicher Bericht",
+  "flyer.c3.d":     "Am Ende siehst du, wie dein Hund gespielt und gelernt hat.",
+  "flyer.cta.t":    "Jetzt Platz sichern.",
+  "flyer.cta.d":    "Geräte werden in Runden vergeben – wir melden uns, sobald ein Platz frei ist.",
+  "flyer.other":    "<strong>English?</strong> Free at-home dog study – scan to sign up.",
+  "flyer.contact":  "<strong>Fragen? fschneider@dpz.eu</strong> <small>· dpz.eu</small>",
+  "flyer.scan":     "SCANNEN & ANMELDEN",
 
   "concept.eyebrow": "Das Konzept",
   "concept.title":   "Felix erklärt die Idee",
   "concept.lead":    "Hol dir einen Kaffee und lass dir von Felix die Motivation hinter MindMe! erklären.",
   "concept.note":    "Die Videovertonung ist vorerst nur auf Deutsch.",
+  "concept.beta.title": "Der Beta Test in Aktion",
+  "concept.beta.lead":  "90 Sekunden aus unserem Beta Test 2026: echte Hunde, echtes Zuhause im Raum Göttingen.",
 
   "team.eyebrow": "Das Team",
   "team.title":   "Von Neurowissenschaftlern entwickelt",
@@ -136,6 +179,7 @@ const IT = Object.assign({}, EN, {
 
   "hero.title":  'Arricchimento cognitivo per <span class="accent">cani</span>',
   "hero.sub":    "Una piattaforma touchscreen per la stimolazione cognitiva adattiva, basata su oltre un decennio di ricerca neuroscientifica.",
+  "hero.cta_beta": "Diventa beta tester",
   "hero.cta1":   "Guarda il concetto",
   "hero.cta2":   "Contattaci",
 
@@ -149,17 +193,37 @@ const IT = Object.assign({}, EN, {
 
   "about.tag": "Lola in azione",
 
+  "colors.caption": 'Hardware personalizzabile: <span class="accent">rendilo tuo</span>',
+
   "beta.title": "Diventa beta tester",
-  "beta.p":     "L'attuale fase beta è al completo. Lascia la tua email per riservare un posto nella prossima fase e ti contatteremo quando si libereranno posti.",
-  "beta.full":  "Iscrizioni beta chiuse",
-  "beta.wl_label": "Riserva un posto per la prossima fase",
-  "beta.wl_btn":   "Riserva un posto",
-  "beta.wl_ok":    "Grazie, apertura dell'app email per riservare il tuo posto.",
+  "beta.p":     "Studio gratuito a domicilio per cani nella zona di Göttingen. Il tuo cane gioca a giochi cognitivi sul touchscreen; dispositivo, installazione e assistenza sono gratuiti. I dispositivi vengono assegnati a turni: iscriviti e ti contatteremo appena si libera un posto.",
+  "beta.cta":   "Iscriviti in 2 minuti",
+  "beta.needs": "<strong>Requisiti:</strong> residenza nella zona di Göttingen · Wi-Fi · smartphone",
+  "beta.poster_alt": "Locandina dello studio: cercasi cani curiosi (e i loro umani). Giochi cognitivi gratuiti sul touchscreen a casa tua nella zona di Göttingen. Apre il modulo di iscrizione.",
+
+  "flyer.tag":      "STUDIO SUI CANI · GÖTTINGEN",
+  "flyer.wanted":   "Cercasi:",
+  "flyer.big":      'can<span class="pi">ı</span><br />cur<span class="pi">ı</span>os<span class="pi">ı</span><span class="fl-aside">(e i loro<br />umani)</span>',
+  "flyer.polaroid": "LOLA IN AZIONE",
+  "flyer.tagline":  "Giochi cognitivi su touchscreen – gratis, a casa.",
+  "flyer.c1.t":     "Gratuito",
+  "flyer.c1.d":     "Dispositivo, installazione e assistenza sono gratuiti.",
+  "flyer.c2.t":     "Si adatta",
+  "flyer.c2.d":     "I giochi diventano più facili o più difficili, in base a come gioca il tuo cane.",
+  "flyer.c3.t":     "Report personale",
+  "flyer.c3.d":     "Alla fine vedrai come il tuo cane ha giocato e imparato.",
+  "flyer.cta.t":    "Prenota un posto.",
+  "flyer.cta.d":    "I dispositivi sono assegnati a turni – ti avvisiamo appena c'è un posto libero.",
+  "flyer.other":    "<strong>English?</strong> Free at-home dog study – scan to sign up.",
+  "flyer.contact":  "<strong>Domande? fschneider@dpz.eu</strong> <small>· dpz.eu</small>",
+  "flyer.scan":     "SCANSIONA E ISCRIVITI",
 
   "concept.eyebrow": "Il concetto",
   "concept.title":   "Felix spiega l'idea",
   "concept.lead":    "Prendi un caffè e lascia che Felix ti illustri l'idea dietro MindMe!.",
   "concept.note":    "La narrazione del video è per ora solo in tedesco.",
+  "concept.beta.title": "Il beta test in azione",
+  "concept.beta.lead":  "90 secondi dal nostro beta test 2026: cani veri, case vere nella zona di Göttingen.",
 
   "team.eyebrow": "Il team",
   "team.title":   "Costruito dalle neuroscienze",

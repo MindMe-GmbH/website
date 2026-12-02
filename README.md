@@ -2,16 +2,18 @@
 
 Single static page (HTML/CSS/JS, no build step) for **mindme.me**, hosted free on **GitHub Pages**. Replaces the old six-page Squarespace site.
 
-- Trilingual **EN / DE / IT** toggle (one language at a time; default EN).
-- Sections: Hero → About → *capabilities* → **Beta** → Concept → Team → Contact.
-- Responsive, keyboard-accessible, honours `prefers-reduced-motion`.
+- Trilingual **EN / DE / IT** toggle (one language at a time). First visit opens in the browser's language if it is DE or IT, otherwise EN; the visitor's choice is remembered.
+- Sections: Hero → About (device render, then colour-change loop beside the *capabilities*) → **Beta** → Team → Concept (2 videos) → Contact.
+- Responsive, keyboard-accessible, honours `prefers-reduced-motion` (looping videos stay on their poster).
+- **No third-party requests:** fonts are self-hosted (`assets/fonts`, SIL OFL licences included), so no visitor data goes to Google Fonts (GDPR).
 
 ```
 index.html
 assets/
   css/styles.css        ← design tokens + components
   js/i18n.js            ← EN/DE/IT dictionaries
-  js/main.js            ← language switch, scroll-spy, reveals, form, video
+  js/main.js            ← language switch, scroll-spy, reveals, form, videos, caption colour sync
+  fonts/                ← Space Grotesk · IBM Plex Sans · Press Start 2P (woff2, latin)
   img/  · video/        ← web-optimised assets (WebP + PNG fallback)
 ```
 
@@ -35,17 +37,23 @@ Search the source for these tokens:
 
 | What | Where | Token to replace |
 |------|-------|------------------|
-| **Founder photos** | `index.html` Team | `.member__photo--ph` placeholders |
-| **Native DE / IT body copy** | `assets/js/i18n.js` | `DE` / `IT` inherit English — override body keys |
-| **Impressum & privacy text** (legal — Antonino/DPZ) | `index.html` footer | placeholder `#` links |
+| **Impressum & privacy policy** (legal — Antonino/DPZ; needed now that the page recruits via a Google Form) | `index.html` footer | placeholder `#` links |
 
-**Beta section — waitlist mode:** at capacity, so the band shows a "Current wave full" badge, a **disabled** apply button, and an **email waitlist** for the next wave. The waitlist composes an email to the founders (same mail-app approach as the contact form). When the next wave opens, re-enable the apply button (remove `disabled`, point it at the public Google Form `…/viewform` URL) — the form/service for the waitlist itself is a later TODO. Hero primary CTA currently points to `#concept` ("Watch the concept").
+**Beta section: recruiting (Hundestudie Göttingen).** Shows the study flyer and a "Sign up in 2 minutes" button; both link to the Google Form. The flyer is an **HTML rebuild of `Hundestudie.pdf`** (same fonts, positions measured from the PDF, all sizes in poster points via `--u` in the "FLYER" block of `styles.css`), so it switches language with the site: texts are the `flyer.*` keys in `i18n.js` (`<span class="pi">ı</span>` = an i with a paw as its dot). Images: `flyer-lola`, `flyer-device`, and the QR code as `flyer-qr.svg` (rebuilt from the PDF, decodes to the form). If the form changes, update **both** `href`s in `#beta` **and** regenerate `flyer-qr.svg`. The old email waitlist is gone.
 
-**Concept video — done:** self-hosted at `assets/video/concept.mp4` (720p, ~14 MB, re-encoded from the 122 MB source). Native `<video>` player with `concept-poster.webp`.
+**Founder photos:** re-cropped so the face is centred in the circle (eyes ~47–49 % height, full hair/beard and collar inside). The source files were already tight crops, so a little blurred background was added on the left and a thin strip of soft fabric at the bottom; with the uncropped originals this could be redone without any filling.
+
+**Hero:** primary button goes to the beta study (`#beta`), secondary to the concept videos. Share card (`og:*`, canonical) points to `https://mindme.me/`.
+
+**Colour-change loop:** `assets/video/color-cycle.mp4` (720×720, ~6.5 MB, from `mindme_color_cycle_bg.mp4`). Muted, loads only when scrolled to, plays while on screen and pauses off screen (`data-inview-autoplay` in `main.js`); with reduced motion it stays on `color-cycle-poster.webp` with controls. The caption's "make it yours" takes the casing colour frame by frame: `COLOR_CYCLE` in `main.js` replays the timeline of `make_color_cycle_bg.py` (13 colours, 21-frame hold, 54-frame smootherstep fade, 30 fps) against the video clock. **If the animation is re-rendered with other colours, order or timing, update `COLOR_CYCLE` to match.**
+
+**Concept videos — done:** two self-hosted players side by side (stacked on mobile); starting one pauses the other.
+- `assets/video/concept.mp4`: Felix explains the idea (720p, ~14 MB, re-encoded from the 122 MB source), poster `concept-poster.webp`.
+- `assets/video/beta-test.mp4`: the 2026 beta test (720p, ~17 MB, re-encoded from `MindMe_Investor_Video_2026_v9.mp4`), poster `beta-test-poster.webp`.
 
 **Contact:** the form currently emails the founders (`acalapai@dpz.eu`, `fschneider@dpz.eu`) via the visitor's mail app — no third-party service needed. To route it through Formspree/Web3Forms/Basin instead (hides the addresses, no mail-client needed), set `data-endpoint` on the `#contact-form` to the service URL.
 
-> **i18n note:** chrome (nav, buttons, form labels) is translated; **body copy is English in all three languages** until native DE/IT arrives. A visible notice bar shows for DE/IT meanwhile. Do **not** machine-translate the body — fill `DE`/`IT` in `i18n.js`.
+> **i18n note:** all copy is translated in `i18n.js` (EN, DE, IT). DE/IT were written for review — Antonino (native IT) should check the Italian, especially the flyer.
 
 ---
 
