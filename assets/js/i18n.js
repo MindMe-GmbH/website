@@ -115,7 +115,7 @@ const DE = Object.assign({}, EN, {
 
   "about.tag": "Lola in Aktion",
 
-  "colors.caption": 'Anpassbar: <span class="accent">ganz nach deinem Geschmack</span>',
+  "colors.caption": 'Dein MindMe!, <span class="accent">dein Stil</span>',
   "preorder.cta":   "Vorbestellen",
   "preorder.note":  "Trag dich ein und wir schicken dir eine E-Mail, sobald die Vorbestellung startet – kein Newsletter, kein Spam.",
 
