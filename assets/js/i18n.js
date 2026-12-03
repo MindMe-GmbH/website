@@ -30,7 +30,7 @@ const EN = {
 
   "about.tag": "Lola in action",
 
-  "colors.caption": 'Customisable: <span class="accent">make it yours</span>',
+  "colors.caption": 'Available soon! <span class="accent">make it yours</span>',
   "preorder.cta":   "Pre-order",
   "preorder.note":  "Sign up and we'll send you one email as soon as pre-orders start – no newsletter, no spam.",
 
@@ -197,7 +197,7 @@ const IT = Object.assign({}, EN, {
 
   "about.tag": "Lola in azione",
 
-  "colors.caption": 'Personalizzabile: <span class="accent">rendilo tuo</span>',
+  "colors.caption": 'Presto disponibile! <span class="accent">rendilo tuo</span>',
   "preorder.cta":   "Preordina",
   "preorder.note":  "Iscriviti e ti manderemo una sola email appena si aprono i preordini – niente newsletter, niente spam.",
 

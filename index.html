@@ -44,9 +44,10 @@
 
       <nav class="nav__links" aria-label="Primary">
         <a href="#about"   data-i18n="nav.about">About</a>
-        <a href="#beta"    data-i18n="nav.beta">Beta</a>
+        <a href="#preorder" data-i18n="preorder.cta">Pre-order</a>
         <a href="#concept" data-i18n="nav.concept">Concept</a>
         <a href="#team"    data-i18n="nav.team">Team</a>
+        <a href="#beta"    data-i18n="nav.beta">Beta</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
@@ -93,7 +94,7 @@
     <section id="about" class="section section--dark about">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="about__title" data-i18n="colors.caption">Customisable: <span class="accent">make it yours</span></h2>
+          <h2 class="about__title" data-i18n="colors.caption">Available soon! <span class="accent">make it yours</span></h2>
         </div>
         <div class="showcase">
           <figure class="color-cycle reveal">
@@ -119,74 +120,10 @@
           </div>
         </div>
           <!-- Pre-order notification sign-up: Google Form ("MindMe! – Pre-order notification"); responses go to its linked Sheet. -->
-          <div class="preorder reveal">
+          <div id="preorder" class="preorder reveal">
             <a class="btn btn--primary preorder__btn" href="https://docs.google.com/forms/d/e/1FAIpQLScOTxWJLc04QbEs9UO9sfk5QKHrDskx0q8JTc80sXmuyRtVhQ/viewform" target="_blank" rel="noopener"><span data-i18n="preorder.cta">Pre-order</span> <span class="arrow" aria-hidden="true">→</span></a>
             <p class="preorder__note" data-i18n="preorder.note">Sign up and we'll send you one email as soon as pre-orders start – no newsletter, no spam.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== BETA (recruiting: Hundestudie Göttingen) ==============================
-         Sign-up = the Google Form behind the poster's QR code. To change the form, update BOTH hrefs below. -->
-    <section id="beta" class="section beta">
-      <!-- Grid: title + text sit beside the poster, the sign-up button comes below them (see .beta__inner) -->
-      <div class="container beta__inner">
-        <picture class="beta__paw-wrap">
-          <source srcset="assets/img/paw-black.webp" type="image/webp" />
-          <img class="beta__paw" src="assets/img/paw-black.png" width="420" height="321" alt="" aria-hidden="true" />
-        </picture>
-        <h2 class="beta__title reveal" data-i18n="beta.title">Become a beta tester</h2>
-        <p class="beta__text reveal" data-i18n="beta.p">Free at-home dog study in the Göttingen area. Your dog plays brain games on the touchscreen, and the device, setup and support are free. Devices go out in waves: sign up and we'll be in touch as soon as a spot opens.</p>
-        <!-- Recruiting flyer: an HTML rebuild of Hundestudie.pdf (A3, 842×1190 pt) so it follows
-             the EN/DE/IT switch. Every size is in poster points via --u (styles.css, "FLYER"). -->
-        <a class="beta__poster reveal"
-           href="https://docs.google.com/forms/d/e/1FAIpQLSdVLiFJIySpjzDlrFBcca-plOG8nz4NxyOu9TqO8yar_58vvg/viewform"
-           target="_blank" rel="noopener" data-i18n-aria-label="beta.poster_alt"
-           aria-label="Study poster: Wanted, curious dogs (and their humans). Free touchscreen brain games at home in the Göttingen area. Opens the sign-up form.">
-          <div class="flyer" aria-hidden="true">
-            <span class="fl-tag" data-i18n="flyer.tag">DOG STUDY · GÖTTINGEN</span>
-            <p class="fl-wanted" data-i18n="flyer.wanted">Wanted:</p>
-            <p class="fl-big" data-i18n="flyer.big">cur<span class="pi">ı</span>ous<br />dogs<span class="fl-aside">(and their<br />humans)</span></p>
-            <figure class="fl-polaroid">
-              <picture>
-                <source srcset="assets/img/flyer-lola.webp" type="image/webp" />
-                <img src="assets/img/flyer-lola.jpg" alt="" width="640" height="494" loading="lazy" />
-              </picture>
-              <figcaption data-i18n="flyer.polaroid">LOLA IN ACTION</figcaption>
-            </figure>
-            <p class="fl-tagline" data-i18n="flyer.tagline">Brain games on a touchscreen – free, at home.</p>
-            <picture class="fl-device">
-              <source srcset="assets/img/flyer-device.webp" type="image/webp" />
-              <img src="assets/img/flyer-device.png" alt="" width="640" height="674" loading="lazy" />
-            </picture>
-            <div class="fl-cols">
-              <div><p class="fl-col-t" data-i18n="flyer.c1.t">Free</p><p class="fl-col-d" data-i18n="flyer.c1.d">Device, setup and support cost you nothing.</p></div>
-              <div><p class="fl-col-t" data-i18n="flyer.c2.t">Adapts</p><p class="fl-col-d" data-i18n="flyer.c2.d">Games automatically get easier or trickier, depending on how your dog plays.</p></div>
-              <div><p class="fl-col-t" data-i18n="flyer.c3.t">Personal report</p><p class="fl-col-d" data-i18n="flyer.c3.d">At the end you'll see how your dog played and learned.</p></div>
-            </div>
-            <div class="fl-band"></div>
-            <p class="fl-cta" data-i18n="flyer.cta.t">Save your spot.</p>
-            <p class="fl-cta-d" data-i18n="flyer.cta.d">Devices go out in rounds – we'll be in touch as soon as a spot opens.</p>
-            <span class="fl-btn"><span data-i18n="beta.cta">Sign up in 2 minutes</span>&nbsp;→</span>
-            <p class="fl-line fl-needs" data-i18n="beta.needs"><strong>You'll need:</strong> to live in or around Göttingen · Wi-Fi · a smartphone</p>
-            <p class="fl-line fl-other" data-i18n="flyer.other"><strong>Deutsch?</strong> Kostenlose Hundestudie bei dir zu Hause – scannen &amp; anmelden.</p>
-            <span class="fl-rule"></span>
-            <p class="fl-line fl-contact" data-i18n="flyer.contact"><strong>Questions? fschneider@dpz.eu</strong> <small>· dpz.eu</small></p>
-            <span class="fl-corner fl-corner--tl"></span>
-            <span class="fl-corner fl-corner--br"></span>
-            <div class="fl-qr">
-              <img src="assets/img/flyer-qr.svg" alt="" width="41" height="41" />
-              <span data-i18n="flyer.scan">SCAN &amp; SIGN UP</span>
-            </div>
-          </div>
-          <span class="beta__sheen" aria-hidden="true"></span>
-        </a>
-        <div class="beta__signup reveal">
-          <a class="btn btn--primary beta__cta"
-             href="https://docs.google.com/forms/d/e/1FAIpQLSdVLiFJIySpjzDlrFBcca-plOG8nz4NxyOu9TqO8yar_58vvg/viewform"
-             target="_blank" rel="noopener"><span data-i18n="beta.cta">Sign up in 2 minutes</span> <span class="arrow" aria-hidden="true">→</span></a>
-          <p class="beta__needs" data-i18n="beta.needs"><strong>You'll need:</strong> to live in or around Göttingen · Wi-Fi · a smartphone</p>
         </div>
       </div>
     </section>
@@ -259,6 +196,70 @@
             <h3 data-i18n="team.felix.name">Felix Schneider</h3>
             <p class="member__bio" data-i18n="team.felix.bio">Neuroscientist specialising in social decision making and sensory processing for cognitive and behavioural science.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BETA (recruiting: Hundestudie Göttingen) ==============================
+         Sign-up = the Google Form behind the poster's QR code. To change the form, update BOTH hrefs below. -->
+    <section id="beta" class="section beta">
+      <!-- Grid: title + text sit beside the poster, the sign-up button comes below them (see .beta__inner) -->
+      <div class="container beta__inner">
+        <picture class="beta__paw-wrap">
+          <source srcset="assets/img/paw-black.webp" type="image/webp" />
+          <img class="beta__paw" src="assets/img/paw-black.png" width="420" height="321" alt="" aria-hidden="true" />
+        </picture>
+        <h2 class="beta__title reveal" data-i18n="beta.title">Become a beta tester</h2>
+        <p class="beta__text reveal" data-i18n="beta.p">Free at-home dog study in the Göttingen area. Your dog plays brain games on the touchscreen, and the device, setup and support are free. Devices go out in waves: sign up and we'll be in touch as soon as a spot opens.</p>
+        <!-- Recruiting flyer: an HTML rebuild of Hundestudie.pdf (A3, 842×1190 pt) so it follows
+             the EN/DE/IT switch. Every size is in poster points via --u (styles.css, "FLYER"). -->
+        <a class="beta__poster reveal"
+           href="https://docs.google.com/forms/d/e/1FAIpQLSdVLiFJIySpjzDlrFBcca-plOG8nz4NxyOu9TqO8yar_58vvg/viewform"
+           target="_blank" rel="noopener" data-i18n-aria-label="beta.poster_alt"
+           aria-label="Study poster: Wanted, curious dogs (and their humans). Free touchscreen brain games at home in the Göttingen area. Opens the sign-up form.">
+          <div class="flyer" aria-hidden="true">
+            <span class="fl-tag" data-i18n="flyer.tag">DOG STUDY · GÖTTINGEN</span>
+            <p class="fl-wanted" data-i18n="flyer.wanted">Wanted:</p>
+            <p class="fl-big" data-i18n="flyer.big">cur<span class="pi">ı</span>ous<br />dogs<span class="fl-aside">(and their<br />humans)</span></p>
+            <figure class="fl-polaroid">
+              <picture>
+                <source srcset="assets/img/flyer-lola.webp" type="image/webp" />
+                <img src="assets/img/flyer-lola.jpg" alt="" width="640" height="494" loading="lazy" />
+              </picture>
+              <figcaption data-i18n="flyer.polaroid">LOLA IN ACTION</figcaption>
+            </figure>
+            <p class="fl-tagline" data-i18n="flyer.tagline">Brain games on a touchscreen – free, at home.</p>
+            <picture class="fl-device">
+              <source srcset="assets/img/flyer-device.webp" type="image/webp" />
+              <img src="assets/img/flyer-device.png" alt="" width="640" height="674" loading="lazy" />
+            </picture>
+            <div class="fl-cols">
+              <div><p class="fl-col-t" data-i18n="flyer.c1.t">Free</p><p class="fl-col-d" data-i18n="flyer.c1.d">Device, setup and support cost you nothing.</p></div>
+              <div><p class="fl-col-t" data-i18n="flyer.c2.t">Adapts</p><p class="fl-col-d" data-i18n="flyer.c2.d">Games automatically get easier or trickier, depending on how your dog plays.</p></div>
+              <div><p class="fl-col-t" data-i18n="flyer.c3.t">Personal report</p><p class="fl-col-d" data-i18n="flyer.c3.d">At the end you'll see how your dog played and learned.</p></div>
+            </div>
+            <div class="fl-band"></div>
+            <p class="fl-cta" data-i18n="flyer.cta.t">Save your spot.</p>
+            <p class="fl-cta-d" data-i18n="flyer.cta.d">Devices go out in rounds – we'll be in touch as soon as a spot opens.</p>
+            <span class="fl-btn"><span data-i18n="beta.cta">Sign up in 2 minutes</span>&nbsp;→</span>
+            <p class="fl-line fl-needs" data-i18n="beta.needs"><strong>You'll need:</strong> to live in or around Göttingen · Wi-Fi · a smartphone</p>
+            <p class="fl-line fl-other" data-i18n="flyer.other"><strong>Deutsch?</strong> Kostenlose Hundestudie bei dir zu Hause – scannen &amp; anmelden.</p>
+            <span class="fl-rule"></span>
+            <p class="fl-line fl-contact" data-i18n="flyer.contact"><strong>Questions? fschneider@dpz.eu</strong> <small>· dpz.eu</small></p>
+            <span class="fl-corner fl-corner--tl"></span>
+            <span class="fl-corner fl-corner--br"></span>
+            <div class="fl-qr">
+              <img src="assets/img/flyer-qr.svg" alt="" width="41" height="41" />
+              <span data-i18n="flyer.scan">SCAN &amp; SIGN UP</span>
+            </div>
+          </div>
+          <span class="beta__sheen" aria-hidden="true"></span>
+        </a>
+        <div class="beta__signup reveal">
+          <a class="btn btn--primary beta__cta"
+             href="https://docs.google.com/forms/d/e/1FAIpQLSdVLiFJIySpjzDlrFBcca-plOG8nz4NxyOu9TqO8yar_58vvg/viewform"
+             target="_blank" rel="noopener"><span data-i18n="beta.cta">Sign up in 2 minutes</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="beta__needs" data-i18n="beta.needs"><strong>You'll need:</strong> to live in or around Göttingen · Wi-Fi · a smartphone</p>
         </div>
       </div>
     </section>
